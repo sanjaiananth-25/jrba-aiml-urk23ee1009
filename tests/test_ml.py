@@ -43,5 +43,8 @@ def test_baseline_model(customers):
         pipe, X_test, y_test
     )["accuracy"] == 0.733
 
-
-# ---- my own tests below ----
+# AI-assisted (ChatGPT) - Threshold boundary test
+def test_custom_threshold():
+    assert ml_utils.apply_threshold(
+        [0.30, 0.29], 0.30
+    ) == [1, 0]
