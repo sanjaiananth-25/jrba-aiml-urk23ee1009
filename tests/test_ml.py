@@ -88,3 +88,35 @@ def test_confusion_counts():
     )
 
     assert result == (3, 1, 2, 2)
+    # AI-assisted (ChatGPT) - Precision and recall tests
+def test_precision_zero_division():
+
+    result = ml_utils.precision_recall(
+        [1, 1, 0],
+        [0, 0, 0]
+    )
+
+    assert result == (0.0, 0.0)
+
+
+def test_recall_zero_division():
+
+    result = ml_utils.precision_recall(
+        [0, 0, 0],
+        [1, 0, 1]
+    )
+
+    assert result == (0.0, 0.0)
+
+
+def test_precision_recall_normal():
+
+    actual = [1, 0, 1, 1, 0, 0, 1, 0]
+    predicted = [1, 0, 0, 1, 1, 0, 0, 0]
+
+    result = ml_utils.precision_recall(
+        actual, predicted
+    )
+
+    assert result == (0.667, 0.5)
+    
