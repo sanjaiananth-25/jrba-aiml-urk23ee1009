@@ -48,3 +48,13 @@ def test_custom_threshold():
     assert ml_utils.apply_threshold(
         [0.30, 0.29], 0.30
     ) == [1, 0]
+    # AI-assisted (ChatGPT) - Label encoding tests
+def test_encode_labels():
+    assert ml_utils.encode_labels(
+        ["Yes", " no ", "YES", "No"]
+    ) == [1, 0, 1, 0]
+
+
+def test_invalid_label():
+    with pytest.raises(KeyError):
+        ml_utils.encode_labels(["maybe"])
