@@ -119,4 +119,17 @@ def test_precision_recall_normal():
     )
 
     assert result == (0.667, 0.5)
-    
+    # AI-assisted (ChatGPT) - F1 score tests
+def test_f1_harmonic_mean():
+
+    assert ml_utils.f1(1.0, 0.5) == 0.667
+
+
+def test_f1_normal():
+
+    assert ml_utils.f1(0.667, 0.5) == 0.572
+
+
+def test_f1_zero():
+
+    assert ml_utils.f1(0, 0) == 0.0
