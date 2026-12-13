@@ -58,3 +58,22 @@ def test_encode_labels():
 def test_invalid_label():
     with pytest.raises(KeyError):
         ml_utils.encode_labels(["maybe"])
+        # AI-assisted (ChatGPT) - Data leakage test
+def test_split_and_scale():
+
+    X = [[float(i), float(i * i)] for i in range(40)]
+    y = [0] * 28 + [1] * 12
+
+    X_train, X_test, y_train, y_test, scaler = (
+        ml_utils.split_and_scale(X, y)
+    )
+
+    assert len(X_train) == 30
+    assert len(X_test) == 10
+    assert sum(y_test) == 3
+
+    assert scaler.n_samples_seen_ == 30
+
+    assert X_train.mean(axis=0).tolist() == pytest.approx(
+        [0.0, 0.0], abs=1e-6
+    )
