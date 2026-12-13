@@ -1,21 +1,58 @@
-# Malligai Fibernet | Customer churn and support tickets
+# Malligai Fibernet – AI and ML Project
 
-Task 1 checkpoint for Sanjai Ananth (URK23EE1009). Run from this folder with Python 3.10 to 3.13.
+## Overview
 
-## Windows PowerShell
+This project uses machine learning to predict customer
+churn and classify broadband support complaints written
+in English and Tanglish.
 
-    python -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-    .\.venv\Scripts\python.exe prep.py
-    .\.venv\Scripts\python.exe -m pytest tests/test_prep.py
+## Technologies Used
 
-With the environment active, use the following commands.
+- Python
+- Pandas
+- Scikit-learn
+- Matplotlib
+- Pytest
 
-| Command | Purpose | Status |
-|---|---|---|
-| python prep.py | Clean records and create out/customers_clean.csv, eda.png and area.png in out/ | Cleaning verified. Run charts with matplotlib |
-| python train.py | Compare churn models | Planned |
-| python tickets.py "net varala" | Route a complaint | Planned |
+## Installation
 
-Compare your results with page 7. Missing speeds must stay missing until the training split.
-The original ml_utils.py intentionally contains the starter bugs. Preserve the history for Task 4.
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment and install dependencies.
+
+```bash
+pip install -r requirements.txt
+```
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `python prep.py` | Clean customer data and generate charts |
+| `python train.py` | Train and evaluate churn prediction models |
+| `python tickets.py "Net not working"` | Classify a customer complaint |
+
+## Testing
+
+```bash
+python -m pytest -v
+```
+
+## Project Features
+
+- Customer data cleaning
+- Exploratory data analysis
+- Customer churn prediction
+- Cross-validation
+- Fairness analysis
+- Data leakage detection
+- NLP-based complaint classification
+- Human assistance for uncertain predictions
+
+## Author
+
+Sanjai Ananth  
+URK23EE1009  
+Karunya Institute of Technology and Sciences
